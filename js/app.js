@@ -53,9 +53,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     // Fetch Data
     try {
         const [cellsRes, sheltersRes, routesRes] = await Promise.all([
-            fetch('public/data/cells.json'),
-            fetch('public/data/shelters.json'),
-            fetch('public/data/mobile_routes.json')
+            fetch('public/data/cells.json?v=20261223'),
+            fetch('public/data/shelters.json?v=20261223'),
+            fetch('public/data/mobile_routes.json?v=20261223')
         ]);
         
         cellsGeojson = await cellsRes.json();
