@@ -823,3 +823,23 @@ body.light-mode .schedule-header {
 body.light-mode .schedule-row.today-highlight {
     background: rgba(15, 23, 42, 0.06);
 }
+
+/* 배치 계산 방법 안내 */
+.method-note {
+    margin-top: 14px;
+    font-size: 0.72rem;
+    line-height: 1.5;
+    color: var(--text-secondary);
+}
+
+.method-note a {
+    color: var(--accent-color);
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+/* 어두운 화면: OpenStreetMap 타일 색을 반전시켜 어두운 지도로 쓴다 */
+body:not(.light-mode) .leaflet-tile-pane {
+    filter: invert(1) hue-rotate(180deg) brightness(0.85) contrast(0.9) saturate(0.6);
+}

@@ -71,24 +71,24 @@
         <!-- Metrics Grid -->
         <div class="metrics-container">
             <div class="metric-row-item">
-                <div class="metric-value" id="metric-coverage">-</div>
+                <div class="metric-value" id="metric-mean">-</div>
                 <div class="metric-title-group">
-                    <div class="metric-label">차량으로 갈 수 있는 청소년</div>
-                    <div class="metric-subtext">차량 5분(2.0km) 이내에 쉼터가 있는 청소년 비율</div>
+                    <div class="metric-label">쉼터까지 평균 거리</div>
+                    <div class="metric-subtext" id="metric-mean-sub">청소년 수요를 반영한 평균 거리</div>
                 </div>
             </div>
             <div class="metric-row-item">
                 <div class="metric-value" id="metric-maxdist">-</div>
                 <div class="metric-title-group">
                     <div class="metric-label">가장 먼 지역</div>
-                    <div class="metric-subtext">쉼터에서 가장 멀리 떨어진 지역까지의 거리</div>
+                    <div class="metric-subtext" id="metric-maxdist-sub">쉼터에서 가장 멀리 떨어진 지역까지의 거리</div>
                 </div>
             </div>
             <div class="metric-row-item">
-                <div class="metric-value" id="metric-uncovered-count">-</div>
+                <div class="metric-value" id="metric-within">-</div>
                 <div class="metric-title-group">
-                    <div class="metric-label">쉼터가 닿지 않는 지역</div>
-                    <div class="metric-subtext">차량 5분 안에 쉼터가 없는 시군구 수</div>
+                    <div class="metric-label">10km 안에 쉼터가 있는 청소년</div>
+                    <div class="metric-subtext" id="metric-within-sub">청소년 수요 가운데 10km 안에 쉼터가 있는 비율</div>
                 </div>
             </div>
         </div>
@@ -96,7 +96,7 @@
         <div class="divider"></div>
 
         <div class="uncovered-names-container" style="margin-bottom: 12px;">
-            <div class="metric-label-uncovered">가장 먼 지역 상위 3곳 (접근성 취약지)</div>
+            <div class="metric-label-uncovered">쉼터에서 가장 먼 지역 3곳</div>
             <div class="metric-value-names" id="metric-uncovered-names">-</div>
         </div>
 
@@ -117,9 +117,9 @@
         <div class="control-group">
             <div class="control-header">
                 <label for="lambda-slider"><i class="fa-solid fa-circle-question"></i> 어디에 우선 배치할까요</label>
-                <span class="value-display lambda-display" id="lambda-text">균형 배치</span>
+                <span class="value-display lambda-display" id="lambda-text">균형 배치 (λ=0.05)</span>
             </div>
-            <input type="range" id="lambda-slider" min="0" max="1" step="0.1" value="0.5" class="slider lambda-slider">
+            <input type="range" id="lambda-slider" min="0" max="1" step="0.05" value="0.05" class="slider lambda-slider">
             <div class="slider-labels">
                 <span>많은 청소년이 이용하도록</span>
                 <span>먼 지역도 빠짐없이</span>
@@ -132,12 +132,17 @@
         <div class="lambda-extremes">
             <div class="extreme-row" id="extreme-eff">
                 <div class="extreme-header">많은 청소년이 이용하도록 우선</div>
-                <div class="extreme-body" id="eff-vals">차량으로 갈 수 있는 청소년 - | 가장 먼 지역 - | 닿지 않는 지역 -</div>
+                <div class="extreme-body" id="eff-vals">평균 거리 - | 가장 먼 지역 - | 10km 이내 -</div>
             </div>
             <div class="extreme-row" id="extreme-eq">
                 <div class="extreme-header">먼 지역도 빠짐없이 우선</div>
-                <div class="extreme-body" id="eq-vals">차량으로 갈 수 있는 청소년 - | 가장 먼 지역 - | 닿지 않는 지역 -</div>
+                <div class="extreme-body" id="eq-vals">평균 거리 - | 가장 먼 지역 - | 10km 이내 -</div>
             </div>
+        </div>
+
+        <div class="method-note">
+            지역마다 취약지수와 9~24세 인구를 곱해 수요로 보고, 수요를 반영한 평균 거리와 가장 먼 지역의 거리를 함께 줄이는 위치를 p-median 방법으로 찾습니다.
+            <a href="https://github.com/dohye0508/focus-hub-voronoi#readme" target="_blank" rel="noopener">계산 방법 보기</a>
         </div>
     </div>
 

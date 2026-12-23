@@ -21,11 +21,11 @@ const MapModule = (function() {
             zoomControl: false
         });
 
-        // Dark mode tile layer (CartoDB Dark Matter)
-        tileLayer = L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
-            subdomains: 'abcd',
-            maxZoom: 20
+        // 배경 지도: OpenStreetMap 기본 타일 (API 키가 필요 없다).
+        // 어두운 화면에서는 css/style.css 에서 타일 색만 반전시킨다.
+        tileLayer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+            maxZoom: 19
         }).addTo(map);
 
         cellsLayerGroup = L.layerGroup().addTo(map);
@@ -207,6 +207,7 @@ const MapModule = (function() {
             const popupContent = `
                 <div style="font-family:'Pretendard'; font-size:0.85rem; line-height:1.4; color:#334155; width:220px;">
                     <b style="font-size:0.95rem; color:#6366f1;">이동형 쉼터 버스 추천 위치</b><br>
+                    <b>${c.region || ''}</b>
                     <div style="margin-top:6px; border-top:1px solid #e2e8f0; padding-top:6px;">
                         <b>담당 지역 청소년 수:</b> ${c.totalPopulation.toLocaleString()}명<br>
                         <b>주요 담당 범위:</b> ${regionsList || '없음'} (${c.assignedCells.length}개 행정구역)
@@ -221,17 +222,7 @@ const MapModule = (function() {
     }
 
     function toggleTheme(isLight) {
-        if (map && tileLayer) {
-            map.removeLayer(tileLayer);
-        }
-        const url = isLight 
-            ? 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png'
-            : 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png';
-        tileLayer = L.tileLayer(url, {
-            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
-            subdomains: 'abcd',
-            maxZoom: 20
-        }).addTo(map);
+        // 타일은 그대로 두고, body 의 light-mode 클래스에 따라 CSS 필터만 바뀐다
     }
 
     return {

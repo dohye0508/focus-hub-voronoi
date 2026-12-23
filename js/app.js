@@ -15,9 +15,12 @@ document.addEventListener('DOMContentLoaded', async () => {
     const lambdaSlider = document.getElementById('lambda-slider');
     const lambdaText = document.getElementById('lambda-text');
     
-    const metricCoverage = document.getElementById('metric-coverage');
+    const metricMean = document.getElementById('metric-mean');
+    const metricMeanSub = document.getElementById('metric-mean-sub');
     const metricMaxDist = document.getElementById('metric-maxdist');
-    const metricUncoveredCount = document.getElementById('metric-uncovered-count');
+    const metricMaxDistSub = document.getElementById('metric-maxdist-sub');
+    const metricWithin = document.getElementById('metric-within');
+    const metricWithinSub = document.getElementById('metric-within-sub');
     const metricUncoveredNames = document.getElementById('metric-uncovered-names');
     
     const effVals = document.getElementById('eff-vals');
@@ -83,18 +86,22 @@ document.addEventListener('DOMContentLoaded', async () => {
         
         MapModule.renderOptimizedSites(result.centers, cellsGeojson.features, sheltersGeojson.features);
         
-        // Update everyday stats (rounded)
-        metricCoverage.innerHTML = `<strong>${result.newCoverage.toFixed(1)}%</strong>`;
-        metricMaxDist.innerHTML = `<strong>${Math.round(result.maxDistance)}km</strong>`;
-        metricUncoveredCount.innerHTML = `<strong>${result.uncoveredCount}곳</strong>`;
-        metricUncoveredNames.innerText = result.topUncoveredRegions.join(', ');
+        // 결과 지표와, 버스를 늘리기 전(고정형 쉼터만 있을 때) 값을 함께 보여 준다
+        metricMean.innerHTML = `<strong>${result.meanDistance.toFixed(2)}km</strong>`;
+        metricMeanSub.innerText = `청소년 수요를 반영한 평균 거리 · 지금은 ${result.base.meanDistance.toFixed(2)}km`;
+        metricMaxDist.innerHTML = `<strong>${result.maxDistance.toFixed(1)}km</strong>`;
+        metricMaxDistSub.innerText = `쉼터에서 가장 먼 지역까지의 거리 · 지금은 ${result.base.maxDistance.toFixed(1)}km`;
+        metricWithin.innerHTML = `<strong>${result.within10.toFixed(1)}%</strong>`;
+        metricWithinSub.innerText = `수요 가운데 10km 안에 쉼터가 있는 비율 · 지금은 ${result.base.within10.toFixed(1)}%`;
+        metricUncoveredNames.innerText = result.farRegions.map(r => `${r.region} ${r.dist.toFixed(0)}km`).join(', ');
         
         // Calculate Extremes Comparison
         const effResult = OptModule.runOptimization(cellsGeojson.features, sheltersGeojson.features, p, 0.0);
         const eqResult = OptModule.runOptimization(cellsGeojson.features, sheltersGeojson.features, p, 1.0);
         
-        effVals.innerText = `걸어서 갈 수 있는 청소년 ${effResult.newCoverage.toFixed(1)}% | 가장 먼 지역 ${Math.round(effResult.maxDistance)}km | 닿지 않는 지역 ${effResult.uncoveredCount}곳`;
-        eqVals.innerText = `걸어서 갈 수 있는 청소년 ${eqResult.newCoverage.toFixed(1)}% | 가장 먼 지역 ${Math.round(eqResult.maxDistance)}km | 닿지 않는 지역 ${eqResult.uncoveredCount}곳`;
+        const line = r => `평균 거리 ${r.meanDistance.toFixed(2)}km | 가장 먼 지역 ${r.maxDistance.toFixed(1)}km | 10km 이내 ${r.within10.toFixed(1)}%`;
+        effVals.innerText = line(effResult);
+        eqVals.innerText = line(eqResult);
         
         extremeEff.classList.toggle('active-extreme', lambda === 0.0);
         extremeEq.classList.toggle('active-extreme', lambda === 1.0);
@@ -156,7 +163,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         const val = parseFloat(e.target.value);
         if(val === 0) lambdaText.innerText = "많은 청소년이 이용하도록 우선";
         else if(val === 1) lambdaText.innerText = "먼 지역도 빠짐없이 우선";
-        else lambdaText.innerText = `균형 배치 (λ=${val.toFixed(1)})`;
+        else lambdaText.innerText = `균형 배치 (λ=${val.toFixed(2)})`;
     });
     lambdaSlider.addEventListener('change', runOpt);
     
